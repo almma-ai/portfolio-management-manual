@@ -12,6 +12,8 @@ The book is in progress. This repository grows chapter by chapter; the table say
 | --- | --- | --- |
 | `pdf/` | The free PDF of the book | Posted when the book is published |
 | `prompts/` | Every prompt printed in the book, by chapter, with the book's IDs, ready to copy | Posted as each chapter is drafted |
+| `readings/` | Full references for every paper the chapters are built on, with DOIs; no copies of the articles | Kept current |
+| `models/diversification/` | The Chapter 3 script: correlation matrix, the share of risk from covariance, and the fund's volatility without each holding | Available |
 | `models/risk-dashboard/` | The Chapter 6 script: return and risk measures for each holding and for the portfolio, from a CSV of prices | Available |
 | `charters/` | The Chapter 1 example: a delegation charter for a price-download agent, written to the open [Delegation Charter specification](https://github.com/almma-ai/delegation-charter) | Available |
 | `ERRATA.md` | Corrections to the printed book | Kept current |
