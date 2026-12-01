@@ -1,0 +1,101 @@
+{
+  "source_file": "prices_sample.csv",
+  "first_date": "2025-01-02",
+  "last_date": "2025-12-19",
+  "periods_per_year": 252,
+  "risk_free_rate": 0.04,
+  "benchmark": "BENCH",
+  "periods_dropped_for_missing_prices": 0,
+  "weights": {
+    "AAA": 0.25,
+    "BBB": 0.25,
+    "CCC": 0.25,
+    "DDD": 0.25
+  },
+  "portfolio": {
+    "periods": 251,
+    "arithmetic_annual_return": 0.08230684411847627,
+    "geometric_annual_return": 0.06258753666045647,
+    "annual_volatility": 0.20803874087322627,
+    "max_drawdown": -0.20317129759939123,
+    "downside_deviation": 0.14949013294753727,
+    "sharpe": 0.20336041230059662,
+    "beta": 0.9724917045330527,
+    "treynor": 0.043503552700010065,
+    "jensen_alpha": -0.22978882194869377,
+    "tracking_error": 0.09977023468277678,
+    "information_ratio": -2.3803234628403533
+  },
+  "benchmark_measures": {
+    "periods": 251,
+    "arithmetic_annual_return": 0.31979227462697823,
+    "geometric_annual_return": 0.35262026035718885,
+    "annual_volatility": 0.1877930952954988,
+    "max_drawdown": -0.15112321307011622,
+    "downside_deviation": 0.12576793055364022,
+    "sharpe": 1.4898964958573988,
+    "beta": 1.0,
+    "treynor": 0.27979227462697825,
+    "jensen_alpha": 0.0,
+    "tracking_error": 0.0,
+    "information_ratio": null
+  },
+  "securities": {
+    "AAA": {
+      "periods": 251,
+      "arithmetic_annual_return": 0.19962000801785726,
+      "geometric_annual_return": 0.17153576998906916,
+      "annual_volatility": 0.2878214247213434,
+      "max_drawdown": -0.15271163005069988,
+      "downside_deviation": 0.19941612927194097,
+      "sharpe": 0.5545800079768023,
+      "beta": 1.1695492942645558,
+      "treynor": 0.13647993188541116,
+      "jensen_alpha": -0.16761084931279993,
+      "tracking_error": 0.1887225249655983,
+      "information_ratio": -0.6367669499495454
+    },
+    "BBB": {
+      "periods": 251,
+      "arithmetic_annual_return": 0.06623282512738732,
+      "geometric_annual_return": 0.04807024984162722,
+      "annual_volatility": 0.19668743288266952,
+      "max_drawdown": -0.17081850533807819,
+      "downside_deviation": 0.14002575864453415,
+      "sharpe": 0.13337316341423835,
+      "beta": 0.8390496918235786,
+      "treynor": 0.03126492433406807,
+      "jensen_alpha": -0.20852679667299684,
+      "tracking_error": 0.12153981299718845,
+      "information_ratio": -2.0862254371368536
+    },
+    "CCC": {
+      "periods": 251,
+      "arithmetic_annual_return": -0.03938692960746542,
+      "geometric_annual_return": -0.11141662744599135,
+      "annual_volatility": 0.3976905788236788,
+      "max_drawdown": -0.3513513513513511,
+      "downside_deviation": 0.2798232742173916,
+      "sharpe": -0.19961983973138733,
+      "beta": 1.3206188906034004,
+      "treynor": -0.06011342876610901,
+      "jensen_alpha": -0.4488858929247474,
+      "tracking_error": 0.31666622822318297,
+      "information_ratio": -1.1342516890727545
+    },
+    "DDD": {
+      "periods": 251,
+      "arithmetic_annual_return": 0.10276147293612592,
+      "geometric_annual_return": 0.08693091052990232,
+      "annual_volatility": 0.1971387606043289,
+      "max_drawdown": -0.2548090326177863,
+      "downside_deviation": 0.1408940955051164,
+      "sharpe": 0.31836191291722954,
+      "beta": 0.5607489414406757,
+      "treynor": 0.1119243716713565,
+      "jensen_alpha": -0.09413174888423095,
+      "tracking_error": 0.18595407128804312,
+      "information_ratio": -1.1671204625290044
+    }
+  }
+}

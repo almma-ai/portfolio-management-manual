@@ -1,0 +1,50 @@
+{
+  "spec": "delegation-charter/0.1.2",
+  "id": "chr_price_download",
+  "version": 1,
+  "name": "Price download",
+  "description": "Downloads daily adjusted closing prices for the portfolio's holdings and its benchmark into one CSV file.",
+  "purpose": "The portfolio manager starts every analysis from a complete, dated and sourced price file.",
+  "success_measure": "Share of weekly files that pass the manager's check with no missing or unexplained prices, reviewed at the end of the term.",
+  "review_date": "2027-05-01",
+  "state": "draft",
+  "owner": { "identity": "user:portfolio-manager" },
+  "escalation_recipient": { "identity": "user:portfolio-manager", "backup": "role:instructor" },
+  "approval_authority": { "identity": "role:instructor" },
+  "scope": {
+    "will_do": [
+      "Download daily adjusted closes for the tickers in holdings.csv and for the benchmark, from the start date to the end date",
+      "Write one CSV with a date column and one column per ticker",
+      "Record the data source and the download time at the top of a log file"
+    ],
+    "never_do": [
+      { "item": "Place, change or cancel an order", "enforcement": "enforced", "tool": "brokerage_api", "condition": "any call" },
+      { "item": "Fill a missing price by interpolation or by carrying the last price forward", "enforcement": "instructed" },
+      { "item": "Use a data source other than the one named in systems", "enforcement": "enforced", "tool": "price_source", "condition": "host not on the allow list" },
+      { "item": "Upload student work or student names to any service", "enforcement": "instructed" }
+    ]
+  },
+  "systems": [
+    { "tool": "price_source", "access": "read" },
+    { "tool": "holdings_file", "access": "read" },
+    { "tool": "course_folder", "access": "write", "reversal": { "owner": "user:portfolio-manager", "window_hours": 168 } }
+  ],
+  "inputs": { "required": ["holdings_file", "benchmark_ticker", "start_date", "end_date"], "optional": ["price_source_override"] },
+  "outputs": [
+    { "item": "prices.csv", "recipient": "user:portfolio-manager" },
+    { "item": "download_log.txt", "recipient": "user:portfolio-manager" }
+  ],
+  "escalation_rules": [
+    { "trigger": "out_of_scope", "action": "hand_off", "to": "escalation_recipient" },
+    { "trigger": "never_do_match", "action": "hand_off", "to": "escalation_recipient" },
+    { "trigger": "missing_required_input", "action": "ask_requester" },
+    { "trigger": "irreversible_action", "action": "hold_for_approval", "to": "approval_authority" },
+    { "trigger": "action_found_wrong", "action": "notify_with_record", "to": ["escalation_recipient", "reversal_owner"] }
+  ],
+  "constraints": {
+    "irreversible_actions": "require_approval",
+    "max_tool_calls_per_run": 60,
+    "background_runs": false,
+    "retention_days": 365
+  }
+}
